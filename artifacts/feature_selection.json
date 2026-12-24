@@ -1,0 +1,602 @@
+{
+ "generated_at": "2026-12-23T23:15:52+00:00",
+ "cohort": "nhanes3_dev",
+ "outcome": "event_allcause",
+ "n": 10734,
+ "events": 3253,
+ "always_kept": [
+  "age",
+  "male"
+ ],
+ "candidates": [
+  "bmi",
+  "waist",
+  "albumin",
+  "alp",
+  "bun",
+  "creat",
+  "glucose",
+  "ttbl",
+  "uap",
+  "lymph",
+  "mcv",
+  "monopa",
+  "rbc",
+  "rdw",
+  "wbc",
+  "crp",
+  "dbp",
+  "sbp",
+  "hba1c",
+  "hdl",
+  "totchol"
+ ],
+ "min_votes": 3,
+ "consensus": [
+  "waist",
+  "albumin",
+  "alp",
+  "bun",
+  "creat",
+  "glucose",
+  "uap",
+  "lymph",
+  "mcv",
+  "rbc",
+  "rdw",
+  "wbc",
+  "crp",
+  "dbp",
+  "sbp",
+  "hba1c"
+ ],
+ "votes": {
+  "bmi": {
+   "univariate_cox": false,
+   "l1_cox": true,
+   "random_forest": false,
+   "correlation_filter": false,
+   "total": 1
+  },
+  "waist": {
+   "univariate_cox": true,
+   "l1_cox": false,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 3
+  },
+  "albumin": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "alp": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "bun": {
+   "univariate_cox": true,
+   "l1_cox": false,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 3
+  },
+  "creat": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "glucose": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "ttbl": {
+   "univariate_cox": true,
+   "l1_cox": false,
+   "random_forest": false,
+   "correlation_filter": true,
+   "total": 2
+  },
+  "uap": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "lymph": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "mcv": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": false,
+   "correlation_filter": true,
+   "total": 3
+  },
+  "monopa": {
+   "univariate_cox": false,
+   "l1_cox": false,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 2
+  },
+  "rbc": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "rdw": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "wbc": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "crp": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "dbp": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": false,
+   "correlation_filter": true,
+   "total": 3
+  },
+  "sbp": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "hba1c": {
+   "univariate_cox": true,
+   "l1_cox": true,
+   "random_forest": true,
+   "correlation_filter": true,
+   "total": 4
+  },
+  "hdl": {
+   "univariate_cox": true,
+   "l1_cox": false,
+   "random_forest": false,
+   "correlation_filter": true,
+   "total": 2
+  },
+  "totchol": {
+   "univariate_cox": true,
+   "l1_cox": false,
+   "random_forest": false,
+   "correlation_filter": true,
+   "total": 2
+  }
+ },
+ "univariate_cox": [
+  {
+   "feature": "bmi",
+   "hr_per_sd": 0.9881868866188684,
+   "p_value": 0.5440011625914667,
+   "q_value": 0.5440011625914667,
+   "vote": false
+  },
+  {
+   "feature": "waist",
+   "hr_per_sd": 1.068059996717519,
+   "p_value": 0.00063433904784128,
+   "q_value": 0.000888074666977792,
+   "vote": true
+  },
+  {
+   "feature": "albumin",
+   "hr_per_sd": 0.9060985164855473,
+   "p_value": 9.386994221199572e-07,
+   "q_value": 1.6427239887099251e-06,
+   "vote": true
+  },
+  {
+   "feature": "alp",
+   "hr_per_sd": 1.1260529987185417,
+   "p_value": 2.0103346294109013e-12,
+   "q_value": 4.69078080195877e-12,
+   "vote": true
+  },
+  {
+   "feature": "bun",
+   "hr_per_sd": 1.077683616663849,
+   "p_value": 1.4802945135553407e-05,
+   "q_value": 2.3912449834355502e-05,
+   "vote": true
+  },
+  {
+   "feature": "creat",
+   "hr_per_sd": 1.2093819934303214,
+   "p_value": 1.4264382295835794e-37,
+   "q_value": 1.4977601410627584e-36,
+   "vote": true
+  },
+  {
+   "feature": "glucose",
+   "hr_per_sd": 1.1120147195992112,
+   "p_value": 1.9449896341387352e-15,
+   "q_value": 5.1055977896141795e-15,
+   "vote": true
+  },
+  {
+   "feature": "ttbl",
+   "hr_per_sd": 1.050491809866114,
+   "p_value": 0.0076707167169132486,
+   "q_value": 0.008949169503065457,
+   "vote": true
+  },
+  {
+   "feature": "uap",
+   "hr_per_sd": 1.201082542602705,
+   "p_value": 2.5632322769016134e-26,
+   "q_value": 1.7942625938311294e-25,
+   "vote": true
+  },
+  {
+   "feature": "lymph",
+   "hr_per_sd": 0.8819490455394828,
+   "p_value": 2.6565781553943956e-11,
+   "q_value": 5.5788141263282304e-11,
+   "vote": true
+  },
+  {
+   "feature": "mcv",
+   "hr_per_sd": 1.0651350147599725,
+   "p_value": 0.0010147333658097693,
+   "q_value": 0.0013318375426253223,
+   "vote": true
+  },
+  {
+   "feature": "monopa",
+   "hr_per_sd": 1.0139552987978986,
+   "p_value": 0.42432020751934474,
+   "q_value": 0.445536217895312,
+   "vote": false
+  },
+  {
+   "feature": "rbc",
+   "hr_per_sd": 1.0494358453787245,
+   "p_value": 0.010905274011071267,
+   "q_value": 0.01205319759118403,
+   "vote": true
+  },
+  {
+   "feature": "rdw",
+   "hr_per_sd": 1.2493716473015217,
+   "p_value": 1.8487140144312705e-46,
+   "q_value": 3.882299430305668e-45,
+   "vote": true
+  },
+  {
+   "feature": "wbc",
+   "hr_per_sd": 1.1870758370737031,
+   "p_value": 8.477532788758952e-22,
+   "q_value": 4.4507047140984495e-21,
+   "vote": true
+  },
+  {
+   "feature": "crp",
+   "hr_per_sd": 1.115701610775459,
+   "p_value": 6.1084605988155685e-16,
+   "q_value": 1.8325381796446705e-15,
+   "vote": true
+  },
+  {
+   "feature": "dbp",
+   "hr_per_sd": 1.053733041304918,
+   "p_value": 0.00388195569905711,
+   "q_value": 0.004795357040011723,
+   "vote": true
+  },
+  {
+   "feature": "sbp",
+   "hr_per_sd": 1.1757872340864868,
+   "p_value": 8.483381712192255e-19,
+   "q_value": 3.5630203191207474e-18,
+   "vote": true
+  },
+  {
+   "feature": "hba1c",
+   "hr_per_sd": 1.127787583982767,
+   "p_value": 1.153235768270083e-16,
+   "q_value": 4.036325188945291e-16,
+   "vote": true
+  },
+  {
+   "feature": "hdl",
+   "hr_per_sd": 0.9143503447733147,
+   "p_value": 5.147815017660942e-07,
+   "q_value": 9.827646851898163e-07,
+   "vote": true
+  },
+  {
+   "feature": "totchol",
+   "hr_per_sd": 0.9252110339460501,
+   "p_value": 2.0826265454444945e-05,
+   "q_value": 3.123939818166742e-05,
+   "vote": true
+  }
+ ],
+ "l1_cox": {
+  "alpha_best": 0.0021323697044545974,
+  "alpha_1se": 0.010983149887019386,
+  "cv_c_index_best": 0.8451692972629108,
+  "cv_c_index_1se": 0.8433397881036276,
+  "coef": {
+   "age": 1.3865094857527303,
+   "male": 0.18385988765177808,
+   "bmi": -0.02330782332724986,
+   "waist": 0.0,
+   "albumin": -0.05812185229325455,
+   "alp": 0.03719829297288941,
+   "bun": 0.0,
+   "creat": 0.05895054375465171,
+   "glucose": 0.04358708743440935,
+   "ttbl": 0.0,
+   "uap": 0.03665356393681515,
+   "lymph": -0.034293071990447795,
+   "mcv": 0.07954880671926226,
+   "monopa": 0.0,
+   "rbc": -0.005825246217037093,
+   "rdw": 0.192478358196569,
+   "wbc": 0.07579243947974733,
+   "crp": 0.044067447291257236,
+   "dbp": -0.0074751023505400015,
+   "sbp": 0.10055839063702537,
+   "hba1c": 0.04125424390253741,
+   "hdl": 0.0,
+   "totchol": 0.0
+  },
+  "vote": {
+   "bmi": true,
+   "waist": false,
+   "albumin": true,
+   "alp": true,
+   "bun": false,
+   "creat": true,
+   "glucose": true,
+   "ttbl": false,
+   "uap": true,
+   "lymph": true,
+   "mcv": true,
+   "monopa": false,
+   "rbc": true,
+   "rdw": true,
+   "wbc": true,
+   "crp": true,
+   "dbp": true,
+   "sbp": true,
+   "hba1c": true,
+   "hdl": false,
+   "totchol": false
+  }
+ },
+ "random_forest": {
+  "validation_auc": 0.8788299654492208,
+  "importance": {
+   "age": {
+    "mean": 0.14078611008008252,
+    "sd": 0.003644137063654978
+   },
+   "male": {
+    "mean": 0.0001591516610697674,
+    "sd": 0.0008656865901700421
+   },
+   "bmi": {
+    "mean": 9.769378779862503e-05,
+    "sd": 0.0009345273723727248
+   },
+   "waist": {
+    "mean": 0.001030575842650283,
+    "sd": 0.0005149308916768104
+   },
+   "albumin": {
+    "mean": 0.0011495265651106923,
+    "sd": 0.0009319260751049977
+   },
+   "alp": {
+    "mean": 0.0019360331476013571,
+    "sd": 0.0006616071046151489
+   },
+   "bun": {
+    "mean": 0.0022074170181036966,
+    "sd": 0.0012651623955747583
+   },
+   "creat": {
+    "mean": 0.0023971874762512167,
+    "sd": 0.0007456796615546907
+   },
+   "glucose": {
+    "mean": 0.0023659078418264536,
+    "sd": 0.0013145380657382665
+   },
+   "ttbl": {
+    "mean": 0.0003318504877530937,
+    "sd": 0.00034459429130533927
+   },
+   "uap": {
+    "mean": 0.0012684772875711458,
+    "sd": 0.0005072457098102217
+   },
+   "lymph": {
+    "mean": 0.0007830922561979148,
+    "sd": 0.0007521617408755584
+   },
+   "mcv": {
+    "mean": 0.0014243247619058486,
+    "sd": 0.0017310621235417034
+   },
+   "monopa": {
+    "mean": 0.0007695450905843337,
+    "sd": 0.0005540626369255296
+   },
+   "rbc": {
+    "mean": 0.0006620488821386216,
+    "sd": 0.0005395441066397848
+   },
+   "rdw": {
+    "mean": 0.006745717498642589,
+    "sd": 0.002242901169490762
+   },
+   "wbc": {
+    "mean": 0.0004461753487845055,
+    "sd": 0.00031709079234094016
+   },
+   "crp": {
+    "mean": 0.0012408322585548803,
+    "sd": 0.0004683763399705839
+   },
+   "dbp": {
+    "mean": -1.5749956770172435e-05,
+    "sd": 0.0008156245950499659
+   },
+   "sbp": {
+    "mean": 0.013849388560244747,
+    "sd": 0.0030868598423874744
+   },
+   "hba1c": {
+    "mean": 0.002430119204043535,
+    "sd": 0.001975037476242541
+   },
+   "hdl": {
+    "mean": -0.00025078777318737755,
+    "sd": 0.0004332742519345461
+   },
+   "totchol": {
+    "mean": -0.00010716578977219005,
+    "sd": 0.0008692852849286216
+   }
+  },
+  "vote": {
+   "bmi": false,
+   "waist": true,
+   "albumin": true,
+   "alp": true,
+   "bun": true,
+   "creat": true,
+   "glucose": true,
+   "ttbl": false,
+   "uap": true,
+   "lymph": true,
+   "mcv": false,
+   "monopa": true,
+   "rbc": true,
+   "rdw": true,
+   "wbc": true,
+   "crp": true,
+   "dbp": false,
+   "sbp": true,
+   "hba1c": true,
+   "hdl": false,
+   "totchol": false
+  }
+ },
+ "correlation_filter": {
+  "kept": [
+   "rdw",
+   "creat",
+   "uap",
+   "wbc",
+   "sbp",
+   "hba1c",
+   "crp",
+   "glucose",
+   "alp",
+   "lymph",
+   "hdl",
+   "albumin",
+   "bun",
+   "totchol",
+   "waist",
+   "mcv",
+   "dbp",
+   "ttbl",
+   "rbc",
+   "monopa"
+  ],
+  "dropped": {
+   "bmi": {
+    "because_of": "waist",
+    "abs_spearman": 0.8616451837500022
+   }
+  },
+  "vote": {
+   "rdw": true,
+   "creat": true,
+   "uap": true,
+   "wbc": true,
+   "sbp": true,
+   "hba1c": true,
+   "crp": true,
+   "glucose": true,
+   "alp": true,
+   "lymph": true,
+   "hdl": true,
+   "albumin": true,
+   "bun": true,
+   "totchol": true,
+   "waist": true,
+   "mcv": true,
+   "dbp": true,
+   "ttbl": true,
+   "rbc": true,
+   "monopa": true,
+   "bmi": false
+  }
+ },
+ "prototype_consensus": [
+  "waist",
+  "albumin",
+  "alp",
+  "creat",
+  "glucose",
+  "uap",
+  "lymph",
+  "mcv",
+  "rdw",
+  "wbc",
+  "crp",
+  "dbp",
+  "sbp",
+  "hba1c",
+  "totchol"
+ ],
+ "difference_from_prototype": [
+  "bun",
+  "rbc",
+  "totchol"
+ ],
+ "runtime_seconds": 16.1,
+ "note": "This list ranks association with all-cause death. It does not show cause. Smoking is not measured and is a likely confounder."
+}

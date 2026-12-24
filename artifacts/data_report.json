@@ -1,0 +1,786 @@
+{
+  "generated_at": "2026-12-23T22:42:26+00:00",
+  "files": [
+    {
+      "code": "checksum",
+      "level": "ok",
+      "message": "NHANES3.xlsx SHA-256 matches",
+      "details": {
+        "file": "NHANES3.xlsx"
+      }
+    },
+    {
+      "code": "checksum",
+      "level": "ok",
+      "message": "NHANES4.xlsx SHA-256 matches",
+      "details": {
+        "file": "NHANES4.xlsx"
+      }
+    },
+    {
+      "code": "checksum",
+      "level": "ok",
+      "message": "NHANES3_age_complete_cases.xls SHA-256 matches",
+      "details": {
+        "file": "NHANES3_age_complete_cases.xls"
+      }
+    },
+    {
+      "code": "checksum",
+      "level": "ok",
+      "message": "NHANES4_age_complete_cases.xls SHA-256 matches",
+      "details": {
+        "file": "NHANES4_age_complete_cases.xls"
+      }
+    }
+  ],
+  "cohorts": {
+    "nhanes3": [
+      {
+        "code": "shape",
+        "level": "ok",
+        "message": "NHANES3_age_complete_cases.xls has 13472 rows and 50 columns",
+        "details": {
+          "file": "NHANES3_age_complete_cases.xls",
+          "actual": [
+            13472,
+            50
+          ],
+          "expected": [
+            13472,
+            50
+          ]
+        }
+      },
+      {
+        "code": "shape",
+        "level": "ok",
+        "message": "NHANES3.xlsx has 18825 rows and 89 columns",
+        "details": {
+          "file": "NHANES3.xlsx",
+          "actual": [
+            18825,
+            89
+          ],
+          "expected": [
+            18825,
+            89
+          ]
+        }
+      },
+      {
+        "code": "subset_of_full",
+        "level": "ok",
+        "message": "Every complete-case row matches the full file",
+        "details": {
+          "absent": 0,
+          "differing_columns": {}
+        }
+      },
+      {
+        "code": "expected_columns",
+        "level": "ok",
+        "message": "All 51 expected columns present",
+        "details": {
+          "missing": [],
+          "extra": []
+        }
+      },
+      {
+        "code": "dtype",
+        "level": "ok",
+        "message": "All columns except sampleID are numeric",
+        "details": {
+          "dtypes": {
+            "sampleID": "object",
+            "year": "int64",
+            "wave": "int64",
+            "gender": "int64",
+            "age": "int64",
+            "education": "int64",
+            "edu": "int64",
+            "ethnicity": "int64",
+            "race": "int64",
+            "pregnant": "int64",
+            "bmi": "float64",
+            "height": "float64",
+            "waist": "float64",
+            "weight": "float64",
+            "albumin": "float64",
+            "albumin_gL": "float64",
+            "alp": "int64",
+            "lnalp": "float64",
+            "bun": "int64",
+            "lnbun": "float64",
+            "creat": "float64",
+            "creat_umol": "float64",
+            "lncreat": "float64",
+            "lncreat_umol": "float64",
+            "glucose": "int64",
+            "glucose_mmol": "float64",
+            "ttbl": "float64",
+            "uap": "float64",
+            "lnuap": "float64",
+            "lymph": "float64",
+            "mcv": "float64",
+            "monopa": "float64",
+            "rbc": "float64",
+            "rdw": "float64",
+            "wbc": "float64",
+            "crp": "float64",
+            "lncrp": "float64",
+            "dbp": "int64",
+            "sbp": "int64",
+            "meanbp": "float64",
+            "pulse": "int64",
+            "phpfast": "float64",
+            "hba1c": "float64",
+            "lnhba1c": "float64",
+            "hdl": "int64",
+            "totchol": "int64",
+            "eligstat": "int64",
+            "status": "int64",
+            "permth_int": "int64",
+            "time": "int64",
+            "ucod_leading": "float64"
+          }
+        }
+      },
+      {
+        "code": "missing_share",
+        "level": "ok",
+        "message": "No missing values outside the allowed columns",
+        "details": {
+          "missing_share": {
+            "ucod_leading": 0.641701
+          }
+        }
+      },
+      {
+        "code": "duplicate_ids",
+        "level": "ok",
+        "message": "No duplicate sampleID",
+        "details": {}
+      },
+      {
+        "code": "has_survival_columns",
+        "level": "ok",
+        "message": "time and status present",
+        "details": {
+          "value": true
+        }
+      },
+      {
+        "code": "has_survey_weights",
+        "level": "info",
+        "message": "No survey weights, PSU or strata. Analyses are unweighted",
+        "details": {
+          "value": false,
+          "columns": []
+        }
+      },
+      {
+        "code": "time_values",
+        "level": "warning",
+        "message": "4 rows with time=0, set to 0.5 months in followup_months",
+        "details": {
+          "negative": 0,
+          "zero": 4,
+          "min": 0,
+          "max": 240
+        }
+      },
+      {
+        "code": "constant_columns",
+        "level": "info",
+        "message": "Constant columns: ['year', 'wave', 'eligstat']",
+        "details": {
+          "columns": [
+            "year",
+            "wave",
+            "eligstat"
+          ]
+        }
+      },
+      {
+        "code": "outcome_leakage",
+        "level": "ok",
+        "message": "No column has |Spearman| > 0.95 with an outcome",
+        "details": {
+          "pairs": [],
+          "max_abs_spearman": 0.6075
+        }
+      },
+      {
+        "code": "redundant_pairs",
+        "level": "info",
+        "message": "15 redundant pairs, all listed in SPEC 2.5",
+        "details": {
+          "known": [
+            {
+              "a": "education",
+              "b": "edu",
+              "spearman": 0.9764
+            },
+            {
+              "a": "ethnicity",
+              "b": "race",
+              "spearman": 0.9939
+            },
+            {
+              "a": "albumin",
+              "b": "albumin_gL",
+              "spearman": 1.0
+            },
+            {
+              "a": "alp",
+              "b": "lnalp",
+              "spearman": 1.0
+            },
+            {
+              "a": "bun",
+              "b": "lnbun",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat",
+              "b": "creat_umol",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat",
+              "b": "lncreat",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat",
+              "b": "lncreat_umol",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat_umol",
+              "b": "lncreat",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat_umol",
+              "b": "lncreat_umol",
+              "spearman": 1.0
+            },
+            {
+              "a": "lncreat",
+              "b": "lncreat_umol",
+              "spearman": 1.0
+            },
+            {
+              "a": "glucose",
+              "b": "glucose_mmol",
+              "spearman": 1.0
+            },
+            {
+              "a": "uap",
+              "b": "lnuap",
+              "spearman": 1.0
+            },
+            {
+              "a": "crp",
+              "b": "lncrp",
+              "spearman": 1.0
+            },
+            {
+              "a": "hba1c",
+              "b": "lnhba1c",
+              "spearman": 1.0
+            }
+          ],
+          "unknown": []
+        }
+      },
+      {
+        "code": "cause_status_rule",
+        "level": "ok",
+        "message": "Zero exceptions to the 4/8/10 rule",
+        "details": {
+          "unselected_cause_with_status1": 0,
+          "selected_cause_status0_after_month240": 451,
+          "selected_cause_status0_unexplained": 0,
+          "missing_cause_with_status1": 42,
+          "status1_with_cause": {
+            "1": 982,
+            "2": 909,
+            "3": 183,
+            "5": 287,
+            "6": 88,
+            "7": 126,
+            "9": 50
+          },
+          "status0_with_cause": {
+            "1": 143,
+            "2": 158,
+            "3": 30,
+            "4": 151,
+            "5": 47,
+            "6": 33,
+            "7": 24,
+            "8": 137,
+            "9": 16,
+            "10": 1463
+          }
+        }
+      },
+      {
+        "code": "cause_codes_by_year",
+        "level": "ok",
+        "message": "All survey years carry the full cause list",
+        "details": {
+          "codes_by_year": {
+            "1991": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "restricted_years": []
+        }
+      },
+      {
+        "code": "section2_facts",
+        "level": "ok",
+        "message": "All SPEC section 2 counts reproduced",
+        "details": {
+          "actual": {
+            "n": 13472,
+            "event_allcause": 4077,
+            "event_bioage": 2667,
+            "time_zero": 4,
+            "missing_cause_status1": 42,
+            "selected_after_240_status0": 451,
+            "waves": [
+              0
+            ],
+            "censored_before_240_allcause": 0
+          },
+          "mismatches": {}
+        }
+      }
+    ],
+    "nhanes4": [
+      {
+        "code": "shape",
+        "level": "ok",
+        "message": "NHANES4_age_complete_cases.xls has 25250 rows and 50 columns",
+        "details": {
+          "file": "NHANES4_age_complete_cases.xls",
+          "actual": [
+            25250,
+            50
+          ],
+          "expected": [
+            25250,
+            50
+          ]
+        }
+      },
+      {
+        "code": "shape",
+        "level": "ok",
+        "message": "NHANES4.xlsx has 55081 rows and 89 columns",
+        "details": {
+          "file": "NHANES4.xlsx",
+          "actual": [
+            55081,
+            89
+          ],
+          "expected": [
+            55081,
+            89
+          ]
+        }
+      },
+      {
+        "code": "subset_of_full",
+        "level": "ok",
+        "message": "Every complete-case row matches the full file",
+        "details": {
+          "absent": 0,
+          "differing_columns": {}
+        }
+      },
+      {
+        "code": "expected_columns",
+        "level": "ok",
+        "message": "All 51 expected columns present",
+        "details": {
+          "missing": [],
+          "extra": []
+        }
+      },
+      {
+        "code": "dtype",
+        "level": "ok",
+        "message": "All columns except sampleID are numeric",
+        "details": {
+          "dtypes": {
+            "sampleID": "object",
+            "year": "int64",
+            "wave": "int64",
+            "gender": "int64",
+            "age": "int64",
+            "education": "int64",
+            "edu": "int64",
+            "ethnicity": "int64",
+            "race": "int64",
+            "pregnant": "int64",
+            "bmi": "float64",
+            "height": "float64",
+            "waist": "float64",
+            "weight": "float64",
+            "albumin": "float64",
+            "albumin_gL": "int64",
+            "alp": "int64",
+            "lnalp": "float64",
+            "bun": "int64",
+            "lnbun": "float64",
+            "creat": "float64",
+            "creat_umol": "float64",
+            "lncreat": "float64",
+            "lncreat_umol": "float64",
+            "glucose": "int64",
+            "glucose_mmol": "float64",
+            "ttbl": "float64",
+            "uap": "float64",
+            "lnuap": "float64",
+            "lymph": "float64",
+            "mcv": "float64",
+            "monopa": "float64",
+            "rbc": "float64",
+            "rdw": "float64",
+            "wbc": "float64",
+            "crp": "float64",
+            "lncrp": "float64",
+            "dbp": "float64",
+            "sbp": "float64",
+            "meanbp": "float64",
+            "pulse": "float64",
+            "phpfast": "int64",
+            "hba1c": "float64",
+            "lnhba1c": "float64",
+            "hdl": "int64",
+            "totchol": "int64",
+            "eligstat": "int64",
+            "status": "int64",
+            "permth_int": "int64",
+            "time": "int64",
+            "ucod_leading": "float64"
+          }
+        }
+      },
+      {
+        "code": "missing_share",
+        "level": "ok",
+        "message": "No missing values outside the allowed columns",
+        "details": {
+          "missing_share": {
+            "ucod_leading": 0.862653
+          }
+        }
+      },
+      {
+        "code": "duplicate_ids",
+        "level": "ok",
+        "message": "No duplicate sampleID",
+        "details": {}
+      },
+      {
+        "code": "has_survival_columns",
+        "level": "ok",
+        "message": "time and status present",
+        "details": {
+          "value": true
+        }
+      },
+      {
+        "code": "has_survey_weights",
+        "level": "info",
+        "message": "No survey weights, PSU or strata. Analyses are unweighted",
+        "details": {
+          "value": false,
+          "columns": []
+        }
+      },
+      {
+        "code": "time_values",
+        "level": "warning",
+        "message": "4 rows with time=0, set to 0.5 months in followup_months",
+        "details": {
+          "negative": 0,
+          "zero": 4,
+          "min": 0,
+          "max": 201
+        }
+      },
+      {
+        "code": "constant_columns",
+        "level": "info",
+        "message": "Constant columns: ['eligstat']",
+        "details": {
+          "columns": [
+            "eligstat"
+          ]
+        }
+      },
+      {
+        "code": "outcome_leakage",
+        "level": "ok",
+        "message": "No column has |Spearman| > 0.95 with an outcome",
+        "details": {
+          "pairs": [],
+          "max_abs_spearman": 0.8095
+        }
+      },
+      {
+        "code": "redundant_pairs",
+        "level": "info",
+        "message": "16 redundant pairs, all listed in SPEC 2.5",
+        "details": {
+          "known": [
+            {
+              "a": "year",
+              "b": "wave",
+              "spearman": 1.0
+            },
+            {
+              "a": "education",
+              "b": "edu",
+              "spearman": 0.99
+            },
+            {
+              "a": "ethnicity",
+              "b": "race",
+              "spearman": 0.9939
+            },
+            {
+              "a": "albumin",
+              "b": "albumin_gL",
+              "spearman": 1.0
+            },
+            {
+              "a": "alp",
+              "b": "lnalp",
+              "spearman": 1.0
+            },
+            {
+              "a": "bun",
+              "b": "lnbun",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat",
+              "b": "creat_umol",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat",
+              "b": "lncreat",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat",
+              "b": "lncreat_umol",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat_umol",
+              "b": "lncreat",
+              "spearman": 1.0
+            },
+            {
+              "a": "creat_umol",
+              "b": "lncreat_umol",
+              "spearman": 1.0
+            },
+            {
+              "a": "lncreat",
+              "b": "lncreat_umol",
+              "spearman": 1.0
+            },
+            {
+              "a": "glucose",
+              "b": "glucose_mmol",
+              "spearman": 1.0
+            },
+            {
+              "a": "uap",
+              "b": "lnuap",
+              "spearman": 1.0
+            },
+            {
+              "a": "crp",
+              "b": "lncrp",
+              "spearman": 1.0
+            },
+            {
+              "a": "hba1c",
+              "b": "lnhba1c",
+              "spearman": 1.0
+            }
+          ],
+          "unknown": []
+        }
+      },
+      {
+        "code": "cause_status_rule",
+        "level": "ok",
+        "message": "Zero exceptions to the 4/8/10 rule",
+        "details": {
+          "unselected_cause_with_status1": 0,
+          "selected_cause_status0_after_month240": 0,
+          "selected_cause_status0_unexplained": 0,
+          "missing_cause_with_status1": 8,
+          "status1_with_cause": {
+            "1": 592,
+            "2": 792,
+            "3": 146,
+            "5": 149,
+            "6": 92,
+            "7": 90,
+            "9": 51
+          },
+          "status0_with_cause": {
+            "4": 119,
+            "8": 53,
+            "10": 1384
+          }
+        }
+      },
+      {
+        "code": "cause_codes_by_year",
+        "level": "warning",
+        "message": "Only codes 1, 2, 10 from survey year 2007. event_bioage is not comparable from then on",
+        "details": {
+          "codes_by_year": {
+            "1999": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "2001": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "2003": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "2005": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "2007": [
+              1,
+              2,
+              10
+            ],
+            "2009": [
+              1,
+              2,
+              10
+            ]
+          },
+          "restricted_years": [
+            2007,
+            2009
+          ]
+        }
+      },
+      {
+        "code": "section2_facts",
+        "level": "ok",
+        "message": "All SPEC section 2 counts reproduced",
+        "details": {
+          "actual": {
+            "n": 25250,
+            "event_allcause": 3476,
+            "event_bioage": 1920,
+            "time_zero": 4,
+            "missing_cause_status1": 8,
+            "selected_after_240_status0": 0,
+            "waves": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "years": [
+              1999,
+              2001,
+              2003,
+              2005,
+              2007,
+              2009
+            ]
+          },
+          "mismatches": {}
+        }
+      }
+    ]
+  },
+  "codebook": {
+    "code": "codebook_coverage",
+    "level": "ok",
+    "message": "Codebook has 57 entries for 57 columns",
+    "details": {
+      "entries": 57,
+      "expected": 57,
+      "missing": [],
+      "extra": [],
+      "duplicates": [],
+      "bad_roles": [],
+      "incomplete": []
+    }
+  },
+  "flags": {
+    "has_survival_columns": true,
+    "has_survey_weights": false
+  }
+}

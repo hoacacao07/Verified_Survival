@@ -1,0 +1,23 @@
+# Raw data never goes in git (SPEC rule 7)
+data/raw/
+*.xls
+*.xlsx
+
+# Locally generated artifacts that may contain row-level data
+artifacts/*.parquet
+artifacts/holdout.lock
+traces/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Oracle eval output is a plumbing check, not a score
+evals/results/*oracle*
+evals/arm_a/runs/

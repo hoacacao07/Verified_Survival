@@ -1,0 +1,837 @@
+{
+ "ALLOWED_COLUMNS": [
+  "age",
+  "male",
+  "edu",
+  "race",
+  "bmi",
+  "waist",
+  "sbp",
+  "dbp",
+  "pulse",
+  "albumin",
+  "alp",
+  "bun",
+  "creat",
+  "glucose",
+  "ttbl",
+  "uap",
+  "crp",
+  "hdl",
+  "totchol",
+  "hba1c",
+  "lymph",
+  "monopa",
+  "rdw",
+  "mcv",
+  "rbc",
+  "wbc",
+  "age_group",
+  "bmi_class"
+ ],
+ "FEATURES": [
+  "age",
+  "male",
+  "edu",
+  "race",
+  "bmi",
+  "waist",
+  "sbp",
+  "dbp",
+  "pulse",
+  "albumin",
+  "alp",
+  "bun",
+  "creat",
+  "glucose",
+  "ttbl",
+  "uap",
+  "crp",
+  "hdl",
+  "totchol",
+  "hba1c",
+  "lymph",
+  "monopa",
+  "rdw",
+  "mcv",
+  "rbc",
+  "wbc"
+ ],
+ "GROUP_COLUMNS": [
+  "male",
+  "edu",
+  "race",
+  "age_group",
+  "bmi_class"
+ ],
+ "OUTCOMES": {
+  "event_allcause": {
+   "label": "All-cause death",
+   "default": true
+  },
+  "event_bioage": {
+   "label": "Original BioAge status (selected causes only)",
+   "default": false
+  }
+ },
+ "TIME_COLUMN": "followup_months",
+ "FORBIDDEN_COMBINATIONS": [
+  {
+   "columns": [
+    "sbp",
+    "dbp",
+    "pulse"
+   ],
+   "max_allowed": 2,
+   "reason": "pulse equals sbp - dbp, so the three are linearly dependent"
+  }
+ ],
+ "LIMITS": {
+  "min_group_size": 20,
+  "small_group_size": 50,
+  "max_covariates": 15,
+  "n_groups": [
+   2,
+   4
+  ],
+  "horizon_months": [
+   12,
+   239
+  ],
+  "max_at_months": 5,
+  "bioage_blocked_from_year": 2007
+ },
+ "COHORTS": {
+  "served": [
+   "nhanes3_dev"
+  ],
+  "locked": [
+   "nhanes3_holdout",
+   "nhanes4"
+  ]
+ },
+ "stats_source": "nhanes3_dev",
+ "columns": {
+  "age": {
+   "label": "Age",
+   "description": "Age at examination.",
+   "unit": "years",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "age",
+    "tuổi"
+   ],
+   "notes": "Top-coded at 90 in III, 85 in IV to 2005, 80 from 2007. Cap at 80 for cross-cohort work.",
+   "use": "feature_and_group",
+   "min": 20.0,
+   "max": 90.0,
+   "quantiles": {
+    "q01": 20.0,
+    "q05": 22.0,
+    "q25": 31.0,
+    "q50": 43.0,
+    "q75": 63.0,
+    "q95": 81.0,
+    "q99": 87.0
+   }
+  },
+  "male": {
+   "label": "Male",
+   "description": "1 if gender is 1 (male), else 0.",
+   "unit": "0 or 1",
+   "kind": "categorical",
+   "dtype": "int64",
+   "aliases": [
+    "sex",
+    "gender",
+    "men",
+    "nam",
+    "giới tính"
+   ],
+   "notes": "Allowed feature and KM group.",
+   "use": "feature_and_group",
+   "levels": [
+    {
+     "value": 0,
+     "label": "female"
+    },
+    {
+     "value": 1,
+     "label": "male"
+    }
+   ]
+  },
+  "edu": {
+   "label": "Education",
+   "description": "Education level: 1 less than high school, 2 high school, 3 some college, 4 college.",
+   "unit": "category",
+   "kind": "categorical",
+   "dtype": "int64",
+   "aliases": [
+    "education",
+    "schooling",
+    "học vấn",
+    "trình độ học vấn"
+   ],
+   "notes": "Labels inferred from counts, to be confirmed against source documentation.",
+   "use": "feature_and_group",
+   "levels": [
+    {
+     "value": 1,
+     "label": "less than high school"
+    },
+    {
+     "value": 2,
+     "label": "high school"
+    },
+    {
+     "value": 3,
+     "label": "some college"
+    },
+    {
+     "value": 4,
+     "label": "college"
+    }
+   ]
+  },
+  "race": {
+   "label": "Race",
+   "description": "Race and ethnicity: 1 White, 2 Black, 3 other including Hispanic.",
+   "unit": "category",
+   "kind": "categorical",
+   "dtype": "int64",
+   "aliases": [
+    "race",
+    "ethnicity",
+    "chủng tộc",
+    "sắc tộc"
+   ],
+   "notes": "Labels inferred from counts, to be confirmed against source documentation.",
+   "use": "feature_and_group",
+   "levels": [
+    {
+     "value": 1,
+     "label": "White"
+    },
+    {
+     "value": 2,
+     "label": "Black"
+    },
+    {
+     "value": 3,
+     "label": "other including Hispanic"
+    }
+   ]
+  },
+  "bmi": {
+   "label": "Body mass index",
+   "description": "Weight divided by height squared.",
+   "unit": "kg/m2",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "BMI",
+    "body mass index",
+    "chỉ số khối cơ thể",
+    "béo phì"
+   ],
+   "notes": "Computed from weight and height. Never combine bmi, weight, height.",
+   "use": "feature_and_group",
+   "min": 11.6999998092651,
+   "max": 67.3000030517578,
+   "quantiles": {
+    "q01": 17.7999992370605,
+    "q05": 19.7000007629395,
+    "q25": 23.2000007629395,
+    "q50": 26.2000007629395,
+    "q75": 30.0,
+    "q95": 37.5999984741211,
+    "q99": 44.9000015258789
+   }
+  },
+  "waist": {
+   "label": "Waist circumference",
+   "description": "Waist circumference.",
+   "unit": "cm",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "waist",
+    "vòng eo",
+    "vòng bụng"
+   ],
+   "notes": "Correlates 0.86 with bmi.",
+   "use": "feature_and_group",
+   "min": 57.5,
+   "max": 174.100006103516,
+   "quantiles": {
+    "q01": 66.3000030517578,
+    "q05": 71.4000015258789,
+    "q25": 82.9000015258789,
+    "q50": 92.6999969482422,
+    "q75": 102.400001525879,
+    "q95": 117.900001525879,
+    "q99": 130.800003051758
+   }
+  },
+  "sbp": {
+   "label": "Systolic blood pressure",
+   "description": "Systolic blood pressure.",
+   "unit": "mmHg",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "systolic",
+    "blood pressure",
+    "huyết áp tâm thu",
+    "huyết áp"
+   ],
+   "notes": "Never with meanbp or pulse in one model alongside dbp.",
+   "use": "feature_and_group",
+   "min": 69.0,
+   "max": 223.0,
+   "quantiles": {
+    "q01": 93.0,
+    "q05": 100.0,
+    "q25": 111.0,
+    "q50": 122.0,
+    "q75": 136.0,
+    "q95": 163.0,
+    "q99": 183.0
+   }
+  },
+  "dbp": {
+   "label": "Diastolic blood pressure",
+   "description": "Diastolic blood pressure.",
+   "unit": "mmHg",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "diastolic",
+    "huyết áp tâm trương"
+   ],
+   "notes": "Never with meanbp or pulse in one model alongside sbp.",
+   "use": "feature_and_group",
+   "min": 30.0,
+   "max": 129.0,
+   "quantiles": {
+    "q01": 50.0,
+    "q05": 58.0,
+    "q25": 67.0,
+    "q50": 74.0,
+    "q75": 81.0,
+    "q95": 92.0,
+    "q99": 101.0
+   }
+  },
+  "pulse": {
+   "label": "Pulse pressure",
+   "description": "Pulse pressure, sbp minus dbp. Not heart rate.",
+   "unit": "mmHg",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "pulse pressure",
+    "hiệu áp"
+   ],
+   "notes": "Equals sbp - dbp. It is NOT heart rate. Never in one model with both sbp and dbp.",
+   "use": "feature_and_group",
+   "min": 15.0,
+   "max": 144.0,
+   "quantiles": {
+    "q01": 27.0,
+    "q05": 31.0,
+    "q25": 39.0,
+    "q50": 47.0,
+    "q75": 59.0,
+    "q95": 85.0,
+    "q99": 104.0
+   }
+  },
+  "albumin": {
+   "label": "Albumin",
+   "description": "Serum albumin, a liver and nutrition marker.",
+   "unit": "g/dL",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "albumin",
+    "đạm máu",
+    "albumin huyết thanh"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 2.20000004768372,
+   "max": 6.09999990463257,
+   "quantiles": {
+    "q01": 3.20000004768372,
+    "q05": 3.59999990463257,
+    "q25": 3.90000009536743,
+    "q50": 4.09999990463257,
+    "q75": 4.40000009536743,
+    "q95": 4.80000019073486,
+    "q99": 5.0
+   }
+  },
+  "alp": {
+   "label": "Alkaline phosphatase",
+   "description": "Serum alkaline phosphatase, liver and bone enzyme.",
+   "unit": "U/L",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "ALP",
+    "alkaline phosphatase",
+    "phosphatase kiềm"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 17.0,
+   "max": 260.0,
+   "quantiles": {
+    "q01": 40.0,
+    "q05": 50.0,
+    "q25": 67.0,
+    "q50": 81.0,
+    "q75": 98.0,
+    "q95": 133.0,
+    "q99": 170.67000000000007
+   }
+  },
+  "bun": {
+   "label": "Blood urea nitrogen",
+   "description": "Blood urea nitrogen, a kidney function marker.",
+   "unit": "mg/dL",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "BUN",
+    "urea",
+    "kidney function",
+    "ure máu",
+    "chức năng thận"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 2.0,
+   "max": 43.0,
+   "quantiles": {
+    "q01": 5.0,
+    "q05": 7.0,
+    "q25": 11.0,
+    "q50": 13.0,
+    "q75": 17.0,
+    "q95": 23.0,
+    "q99": 30.0
+   }
+  },
+  "creat": {
+   "label": "Creatinine",
+   "description": "Serum creatinine, a kidney function marker.",
+   "unit": "mg/dL",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "creatinine",
+    "kidney function",
+    "creatinin",
+    "chức năng thận"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 0.296,
+   "max": 2.696,
+   "quantiles": {
+    "q01": 0.487999988555908,
+    "q05": 0.584000011444092,
+    "q25": 0.679999977111816,
+    "q50": 0.776,
+    "q75": 0.968000045776367,
+    "q95": 1.256,
+    "q99": 1.54399995422363
+   }
+  },
+  "glucose": {
+   "label": "Glucose",
+   "description": "Serum glucose.",
+   "unit": "mg/dL",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "blood sugar",
+    "glucose",
+    "đường huyết"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 37.0,
+   "max": 300.0,
+   "quantiles": {
+    "q01": 70.0,
+    "q05": 76.0,
+    "q25": 85.0,
+    "q50": 92.0,
+    "q75": 101.0,
+    "q95": 132.0,
+    "q99": 234.67000000000007
+   }
+  },
+  "ttbl": {
+   "label": "Total bilirubin",
+   "description": "Serum total bilirubin.",
+   "unit": "mg/dL",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "bilirubin",
+    "total bilirubin",
+    "bilirubin toàn phần"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 0.0,
+   "max": 2.5,
+   "quantiles": {
+    "q01": 0.200000002980232,
+    "q05": 0.300000011920929,
+    "q25": 0.400000005960464,
+    "q50": 0.5,
+    "q75": 0.699999988079071,
+    "q95": 1.10000002384186,
+    "q99": 1.60000002384186
+   }
+  },
+  "uap": {
+   "label": "Uric acid",
+   "description": "Serum uric acid.",
+   "unit": "mg/dL",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "uric acid",
+    "axit uric",
+    "acid uric"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 0.800000011920929,
+   "max": 12.0,
+   "quantiles": {
+    "q01": 2.5,
+    "q05": 3.20000004768372,
+    "q25": 4.30000019073486,
+    "q50": 5.19999980926514,
+    "q75": 6.30000019073486,
+    "q95": 7.90000009536743,
+    "q99": 9.19999980926514
+   }
+  },
+  "crp": {
+   "label": "C-reactive protein",
+   "description": "Serum C-reactive protein, an inflammation marker.",
+   "unit": "mg/dL",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "CRP",
+    "inflammation",
+    "viêm",
+    "protein phản ứng C"
+   ],
+   "notes": "Floor 0.21 for 67 percent of III; IV goes down to 0.01. Floor IV at 0.21 before cross-cohort use.",
+   "use": "feature_and_group",
+   "min": 0.209999993443489,
+   "max": 4.51000022888184,
+   "quantiles": {
+    "q01": 0.209999993443489,
+    "q05": 0.209999993443489,
+    "q25": 0.209999993443489,
+    "q50": 0.209999993443489,
+    "q75": 0.400000005960464,
+    "q95": 1.32000005245209,
+    "q99": 2.6268000388145447
+   }
+  },
+  "hdl": {
+   "label": "HDL cholesterol",
+   "description": "High-density lipoprotein cholesterol.",
+   "unit": "mg/dL",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "HDL",
+    "good cholesterol",
+    "cholesterol tốt"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 12.0,
+   "max": 128.0,
+   "quantiles": {
+    "q01": 25.0,
+    "q05": 30.0,
+    "q25": 40.0,
+    "q50": 49.0,
+    "q75": 59.0,
+    "q95": 79.0,
+    "q99": 95.0
+   }
+  },
+  "totchol": {
+   "label": "Total cholesterol",
+   "description": "Total serum cholesterol.",
+   "unit": "mg/dL",
+   "kind": "numeric",
+   "dtype": "int64",
+   "aliases": [
+    "cholesterol",
+    "total cholesterol",
+    "mỡ máu",
+    "cholesterol toàn phần"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 79.0,
+   "max": 437.0,
+   "quantiles": {
+    "q01": 122.0,
+    "q05": 141.0,
+    "q25": 175.0,
+    "q50": 201.0,
+    "q75": 232.0,
+    "q95": 282.0,
+    "q99": 319.6700000000001
+   }
+  },
+  "hba1c": {
+   "label": "Glycated hemoglobin",
+   "description": "HbA1c, average blood sugar over about three months.",
+   "unit": "%",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "HbA1c",
+    "A1c",
+    "glycated hemoglobin",
+    "đường huyết trung bình"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 3.29999995231628,
+   "max": 11.3000001907349,
+   "quantiles": {
+    "q01": 4.09999990463257,
+    "q05": 4.5,
+    "q25": 5.0,
+    "q50": 5.30000019073486,
+    "q75": 5.69999980926514,
+    "q95": 6.90000009536743,
+    "q99": 9.5
+   }
+  },
+  "lymph": {
+   "label": "Lymphocyte percent",
+   "description": "Lymphocytes as percent of white cells.",
+   "unit": "%",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "lymphocytes",
+    "tế bào lympho"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 4.65000009536743,
+   "max": 72.4499969482422,
+   "quantiles": {
+    "q01": 14.966499872207617,
+    "q05": 20.0,
+    "q25": 27.2000007629395,
+    "q50": 32.5499992370605,
+    "q75": 38.43750095367435,
+    "q95": 48.5499992370605,
+    "q99": 55.7000007629395
+   }
+  },
+  "monopa": {
+   "label": "Monocyte percent",
+   "description": "Monocytes as percent of white cells.",
+   "unit": "%",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "monocytes",
+    "bạch cầu đơn nhân"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 0.0,
+   "max": 19.4500007629395,
+   "quantiles": {
+    "q01": 1.20000004768372,
+    "q05": 2.20000004768372,
+    "q25": 4.25,
+    "q50": 5.75,
+    "q75": 7.25,
+    "q95": 9.89999961853027,
+    "q99": 13.1499996185303
+   }
+  },
+  "rdw": {
+   "label": "Red cell distribution width",
+   "description": "Variation in red blood cell size.",
+   "unit": "%",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "RDW",
+    "độ phân bố hồng cầu"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 10.9499998092651,
+   "max": 19.5,
+   "quantiles": {
+    "q01": 11.6499996185303,
+    "q05": 11.9499998092651,
+    "q25": 12.5,
+    "q50": 12.9499998092651,
+    "q75": 13.5,
+    "q95": 14.9499998092651,
+    "q99": 16.83350000381467
+   }
+  },
+  "mcv": {
+   "label": "Mean cell volume",
+   "description": "Mean red blood cell volume.",
+   "unit": "fL",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "MCV",
+    "mean corpuscular volume",
+    "thể tích hồng cầu trung bình"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 59.75,
+   "max": 117.599998474121,
+   "quantiles": {
+    "q01": 71.73299896240235,
+    "q05": 80.6500015258789,
+    "q25": 86.6999969482422,
+    "q50": 89.75,
+    "q75": 92.6999969482422,
+    "q95": 97.25,
+    "q99": 101.199996948242
+   }
+  },
+  "rbc": {
+   "label": "Red blood cell count",
+   "description": "Red blood cell count.",
+   "unit": "10^6/uL",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "RBC",
+    "red cells",
+    "hồng cầu"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 2.76999998092651,
+   "max": 6.84000015258789,
+   "quantiles": {
+    "q01": 3.61999988555908,
+    "q05": 3.92000007629395,
+    "q25": 4.32999992370605,
+    "q50": 4.6399998664856,
+    "q75": 4.98000001907349,
+    "q95": 5.44000005722046,
+    "q99": 5.80000019073486
+   }
+  },
+  "wbc": {
+   "label": "White blood cell count",
+   "description": "White blood cell count.",
+   "unit": "10^3/uL",
+   "kind": "numeric",
+   "dtype": "float64",
+   "aliases": [
+    "WBC",
+    "white cells",
+    "bạch cầu"
+   ],
+   "notes": "",
+   "use": "feature_and_group",
+   "min": 2.09999990463257,
+   "max": 18.25,
+   "quantiles": {
+    "q01": 3.45000004768372,
+    "q05": 4.25,
+    "q25": 5.65000009536743,
+    "q50": 6.84999990463257,
+    "q75": 8.25,
+    "q95": 11.0500001907349,
+    "q99": 13.43349974632262
+   }
+  },
+  "age_group": {
+   "label": "Age group",
+   "description": "Age group 20 to 39, 40 to 59, 60 and over.",
+   "unit": "category",
+   "kind": "categorical",
+   "dtype": "object",
+   "aliases": [
+    "age group",
+    "nhóm tuổi"
+   ],
+   "notes": "KM grouping variable.",
+   "use": "group",
+   "levels": [
+    {
+     "value": "20-39",
+     "label": "20 to 39"
+    },
+    {
+     "value": "40-59",
+     "label": "40 to 59"
+    },
+    {
+     "value": "60+",
+     "label": "60 and over"
+    }
+   ]
+  },
+  "bmi_class": {
+   "label": "BMI class",
+   "description": "BMI under 25, 25 to under 30, 30 and over.",
+   "unit": "category",
+   "kind": "categorical",
+   "dtype": "object",
+   "aliases": [
+    "BMI category",
+    "obesity",
+    "phân loại BMI",
+    "béo phì"
+   ],
+   "notes": "KM grouping variable.",
+   "use": "group",
+   "levels": [
+    {
+     "value": "25-<30",
+     "label": "25 to under 30"
+    },
+    {
+     "value": "30+",
+     "label": "30 and over"
+    },
+    {
+     "value": "<25",
+     "label": "under 25"
+    }
+   ]
+  }
+ }
+}

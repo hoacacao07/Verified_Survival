@@ -1,0 +1,15 @@
+.venv
+.git
+data/raw
+**/*.xls
+**/*.xlsx
+artifacts/nhanes3_holdout.parquet
+artifacts/nhanes4.parquet
+artifacts/holdout.lock
+traces
+tests
+evals
+__pycache__
+.pytest_cache
+.ruff_cache
+.env

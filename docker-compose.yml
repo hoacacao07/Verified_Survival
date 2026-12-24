@@ -1,0 +1,15 @@
+services:
+  verisurv:
+    build: .
+    ports:
+      - "${PORT:-7860}:${PORT:-7860}"
+    environment:
+      PORT: ${PORT:-7860}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      ENABLED_COHORTS: ${ENABLED_COHORTS:-nhanes3_dev}
+      TRACE_PATH: /srv/traces/trace.jsonl
+    volumes:
+      - ./traces:/srv/traces
+    mem_limit: 512m

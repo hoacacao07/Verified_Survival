@@ -1,0 +1,738 @@
+[
+ {
+  "name": "sampleID",
+  "label": "Sample ID",
+  "description": "Participant identifier, survey year and sequence number.",
+  "unit": "",
+  "dtype": "str",
+  "role": "id",
+  "aliases": [
+   "id",
+   "SEQN",
+   "mã người tham gia"
+  ],
+  "notes": "Join key to the full file."
+ },
+ {
+  "name": "year",
+  "label": "Survey year",
+  "description": "First year of the NHANES survey cycle (1991 for NHANES III).",
+  "unit": "year",
+  "dtype": "int",
+  "role": "design",
+  "aliases": [
+   "survey year",
+   "năm khảo sát"
+  ],
+  "notes": "NHANES IV: 1999 to 2009 in two-year steps."
+ },
+ {
+  "name": "wave",
+  "label": "Wave",
+  "description": "Survey wave. 0 is NHANES III; 1 to 6 are NHANES IV cycles 1999 to 2009.",
+  "unit": "",
+  "dtype": "int",
+  "role": "design",
+  "aliases": [
+   "cycle",
+   "đợt khảo sát"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "gender",
+  "label": "Gender",
+  "description": "Sex as recorded, 1 male, 2 female.",
+  "unit": "category",
+  "dtype": "int",
+  "role": "redundant",
+  "aliases": [
+   "sex",
+   "giới tính"
+  ],
+  "notes": "Use derived `male`."
+ },
+ {
+  "name": "age",
+  "label": "Age",
+  "description": "Age at examination.",
+  "unit": "years",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "age",
+   "tuổi"
+  ],
+  "notes": "Top-coded at 90 in III, 85 in IV to 2005, 80 from 2007. Cap at 80 for cross-cohort work."
+ },
+ {
+  "name": "education",
+  "label": "Education (detailed)",
+  "description": "Five-level education.",
+  "unit": "category",
+  "dtype": "int",
+  "role": "redundant",
+  "aliases": [
+   "học vấn chi tiết"
+  ],
+  "notes": "Use `edu`."
+ },
+ {
+  "name": "edu",
+  "label": "Education",
+  "description": "Education level: 1 less than high school, 2 high school, 3 some college, 4 college.",
+  "unit": "category",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "education",
+   "schooling",
+   "học vấn",
+   "trình độ học vấn"
+  ],
+  "notes": "Labels inferred from counts, to be confirmed against source documentation."
+ },
+ {
+  "name": "ethnicity",
+  "label": "Ethnicity (detailed)",
+  "description": "Four-level race and ethnicity.",
+  "unit": "category",
+  "dtype": "int",
+  "role": "redundant",
+  "aliases": [
+   "dân tộc chi tiết"
+  ],
+  "notes": "Use `race`."
+ },
+ {
+  "name": "race",
+  "label": "Race",
+  "description": "Race and ethnicity: 1 White, 2 Black, 3 other including Hispanic.",
+  "unit": "category",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "race",
+   "ethnicity",
+   "chủng tộc",
+   "sắc tộc"
+  ],
+  "notes": "Labels inferred from counts, to be confirmed against source documentation."
+ },
+ {
+  "name": "pregnant",
+  "label": "Pregnant",
+  "description": "Pregnant at examination, 0 or 1.",
+  "unit": "0 or 1",
+  "dtype": "int",
+  "role": "design",
+  "aliases": [
+   "pregnancy",
+   "mang thai"
+  ],
+  "notes": "Filter column, not offered as a predictor."
+ },
+ {
+  "name": "bmi",
+  "label": "Body mass index",
+  "description": "Weight divided by height squared.",
+  "unit": "kg/m2",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "BMI",
+   "body mass index",
+   "chỉ số khối cơ thể",
+   "béo phì"
+  ],
+  "notes": "Computed from weight and height. Never combine bmi, weight, height."
+ },
+ {
+  "name": "height",
+  "label": "Height",
+  "description": "Standing height.",
+  "unit": "cm",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [
+   "chiều cao"
+  ],
+  "notes": "Enters bmi. Not a feature."
+ },
+ {
+  "name": "waist",
+  "label": "Waist circumference",
+  "description": "Waist circumference.",
+  "unit": "cm",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "waist",
+   "vòng eo",
+   "vòng bụng"
+  ],
+  "notes": "Correlates 0.86 with bmi."
+ },
+ {
+  "name": "weight",
+  "label": "Body weight",
+  "description": "Body weight. Not a survey weight.",
+  "unit": "kg",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [
+   "cân nặng",
+   "body weight"
+  ],
+  "notes": "Enters bmi. Never combine bmi, weight, height."
+ },
+ {
+  "name": "albumin",
+  "label": "Albumin",
+  "description": "Serum albumin, a liver and nutrition marker.",
+  "unit": "g/dL",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "albumin",
+   "đạm máu",
+   "albumin huyết thanh"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "albumin_gL",
+  "label": "Albumin (g/L)",
+  "description": "Albumin in g/L, duplicate of albumin.",
+  "unit": "g/L",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Excluded from features."
+ },
+ {
+  "name": "alp",
+  "label": "Alkaline phosphatase",
+  "description": "Serum alkaline phosphatase, liver and bone enzyme.",
+  "unit": "U/L",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "ALP",
+   "alkaline phosphatase",
+   "phosphatase kiềm"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "lnalp",
+  "label": "Log alkaline phosphatase",
+  "description": "Precomputed log of alp.",
+  "unit": "log U/L",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Does not equal log of the rounded raw column. Never use; transform inside the pipeline."
+ },
+ {
+  "name": "bun",
+  "label": "Blood urea nitrogen",
+  "description": "Blood urea nitrogen, a kidney function marker.",
+  "unit": "mg/dL",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "BUN",
+   "urea",
+   "kidney function",
+   "ure máu",
+   "chức năng thận"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "lnbun",
+  "label": "Log blood urea nitrogen",
+  "description": "Precomputed log of bun.",
+  "unit": "log mg/dL",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Differs from log(bun) by up to 0.69. Never use."
+ },
+ {
+  "name": "creat",
+  "label": "Creatinine",
+  "description": "Serum creatinine, a kidney function marker.",
+  "unit": "mg/dL",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "creatinine",
+   "kidney function",
+   "creatinin",
+   "chức năng thận"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "creat_umol",
+  "label": "Creatinine (umol/L)",
+  "description": "Creatinine in umol/L, duplicate of creat.",
+  "unit": "umol/L",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Excluded from features."
+ },
+ {
+  "name": "lncreat",
+  "label": "Log creatinine",
+  "description": "Precomputed transform of creat, duplicate.",
+  "unit": "",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Excluded from features."
+ },
+ {
+  "name": "lncreat_umol",
+  "label": "Log creatinine (umol/L)",
+  "description": "Precomputed log of creat_umol.",
+  "unit": "log umol/L",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Does not equal log of the rounded raw column. Never use."
+ },
+ {
+  "name": "glucose",
+  "label": "Glucose",
+  "description": "Serum glucose.",
+  "unit": "mg/dL",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "blood sugar",
+   "glucose",
+   "đường huyết"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "glucose_mmol",
+  "label": "Glucose (mmol/L)",
+  "description": "Glucose in mmol/L, duplicate of glucose.",
+  "unit": "mmol/L",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Excluded from features."
+ },
+ {
+  "name": "ttbl",
+  "label": "Total bilirubin",
+  "description": "Serum total bilirubin.",
+  "unit": "mg/dL",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "bilirubin",
+   "total bilirubin",
+   "bilirubin toàn phần"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "uap",
+  "label": "Uric acid",
+  "description": "Serum uric acid.",
+  "unit": "mg/dL",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "uric acid",
+   "axit uric",
+   "acid uric"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "lnuap",
+  "label": "Log uric acid",
+  "description": "Precomputed log of uap, duplicate.",
+  "unit": "log mg/dL",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Excluded from features."
+ },
+ {
+  "name": "lymph",
+  "label": "Lymphocyte percent",
+  "description": "Lymphocytes as percent of white cells.",
+  "unit": "%",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "lymphocytes",
+   "tế bào lympho"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "mcv",
+  "label": "Mean cell volume",
+  "description": "Mean red blood cell volume.",
+  "unit": "fL",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "MCV",
+   "mean corpuscular volume",
+   "thể tích hồng cầu trung bình"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "monopa",
+  "label": "Monocyte percent",
+  "description": "Monocytes as percent of white cells.",
+  "unit": "%",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "monocytes",
+   "bạch cầu đơn nhân"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "rbc",
+  "label": "Red blood cell count",
+  "description": "Red blood cell count.",
+  "unit": "10^6/uL",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "RBC",
+   "red cells",
+   "hồng cầu"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "rdw",
+  "label": "Red cell distribution width",
+  "description": "Variation in red blood cell size.",
+  "unit": "%",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "RDW",
+   "độ phân bố hồng cầu"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "wbc",
+  "label": "White blood cell count",
+  "description": "White blood cell count.",
+  "unit": "10^3/uL",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "WBC",
+   "white cells",
+   "bạch cầu"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "crp",
+  "label": "C-reactive protein",
+  "description": "Serum C-reactive protein, an inflammation marker.",
+  "unit": "mg/dL",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "CRP",
+   "inflammation",
+   "viêm",
+   "protein phản ứng C"
+  ],
+  "notes": "Floor 0.21 for 67 percent of III; IV goes down to 0.01. Floor IV at 0.21 before cross-cohort use."
+ },
+ {
+  "name": "lncrp",
+  "label": "Log CRP",
+  "description": "Precomputed transform of crp, duplicate.",
+  "unit": "",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "Excluded from features."
+ },
+ {
+  "name": "dbp",
+  "label": "Diastolic blood pressure",
+  "description": "Diastolic blood pressure.",
+  "unit": "mmHg",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "diastolic",
+   "huyết áp tâm trương"
+  ],
+  "notes": "Never with meanbp or pulse in one model alongside sbp."
+ },
+ {
+  "name": "sbp",
+  "label": "Systolic blood pressure",
+  "description": "Systolic blood pressure.",
+  "unit": "mmHg",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "systolic",
+   "blood pressure",
+   "huyết áp tâm thu",
+   "huyết áp"
+  ],
+  "notes": "Never with meanbp or pulse in one model alongside dbp."
+ },
+ {
+  "name": "meanbp",
+  "label": "Mean blood pressure",
+  "description": "Mean arterial pressure, a linear function of sbp and dbp.",
+  "unit": "mmHg",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [
+   "mean arterial pressure",
+   "huyết áp trung bình"
+  ],
+  "notes": "Never in one model with both sbp and dbp."
+ },
+ {
+  "name": "pulse",
+  "label": "Pulse pressure",
+  "description": "Pulse pressure, sbp minus dbp. Not heart rate.",
+  "unit": "mmHg",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "pulse pressure",
+   "hiệu áp"
+  ],
+  "notes": "Equals sbp - dbp. It is NOT heart rate. Never in one model with both sbp and dbp."
+ },
+ {
+  "name": "phpfast",
+  "label": "Hours fasting",
+  "description": "Hours since last meal before blood draw.",
+  "unit": "hours",
+  "dtype": "float",
+  "role": "design",
+  "aliases": [
+   "fasting time",
+   "thời gian nhịn ăn"
+  ],
+  "notes": "Adjustment column, not offered as a predictor."
+ },
+ {
+  "name": "hba1c",
+  "label": "Glycated hemoglobin",
+  "description": "HbA1c, average blood sugar over about three months.",
+  "unit": "%",
+  "dtype": "float",
+  "role": "feature",
+  "aliases": [
+   "HbA1c",
+   "A1c",
+   "glycated hemoglobin",
+   "đường huyết trung bình"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "lnhba1c",
+  "label": "Log HbA1c",
+  "description": "Precomputed log of hba1c.",
+  "unit": "",
+  "dtype": "float",
+  "role": "redundant",
+  "aliases": [],
+  "notes": "log(1+hba1c) in III and log(hba1c) in IV. Never use."
+ },
+ {
+  "name": "hdl",
+  "label": "HDL cholesterol",
+  "description": "High-density lipoprotein cholesterol.",
+  "unit": "mg/dL",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "HDL",
+   "good cholesterol",
+   "cholesterol tốt"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "totchol",
+  "label": "Total cholesterol",
+  "description": "Total serum cholesterol.",
+  "unit": "mg/dL",
+  "dtype": "int",
+  "role": "feature",
+  "aliases": [
+   "cholesterol",
+   "total cholesterol",
+   "mỡ máu",
+   "cholesterol toàn phần"
+  ],
+  "notes": ""
+ },
+ {
+  "name": "eligstat",
+  "label": "Mortality linkage eligibility",
+  "description": "Eligibility for mortality linkage. Constant 1 in the complete-case files.",
+  "unit": "",
+  "dtype": "int",
+  "role": "outcome",
+  "aliases": [],
+  "notes": "Constant. Banned as a feature."
+ },
+ {
+  "name": "status",
+  "label": "Original BioAge status",
+  "description": "1 for deaths from selected leading causes only; not all-cause death.",
+  "unit": "0 or 1",
+  "dtype": "int",
+  "role": "outcome",
+  "aliases": [
+   "status"
+  ],
+  "notes": "See SPEC 2.2. Codes 4, 8, 10 have status 0 although the person died."
+ },
+ {
+  "name": "permth_int",
+  "label": "Months from interview",
+  "description": "Person-months of follow-up from the interview date.",
+  "unit": "months",
+  "dtype": "int",
+  "role": "outcome",
+  "aliases": [],
+  "notes": "Never a feature."
+ },
+ {
+  "name": "time",
+  "label": "Follow-up time",
+  "description": "Months of follow-up from the exam, capped at 240 in NHANES III.",
+  "unit": "months",
+  "dtype": "int",
+  "role": "outcome",
+  "aliases": [
+   "follow-up",
+   "thời gian theo dõi"
+  ],
+  "notes": "Time axis. Four people per cohort have time 0."
+ },
+ {
+  "name": "ucod_leading",
+  "label": "Underlying cause of death",
+  "description": "Leading underlying cause of death code 1 to 10, missing if alive or unrecorded.",
+  "unit": "category",
+  "dtype": "float",
+  "role": "outcome",
+  "aliases": [
+   "cause of death",
+   "nguyên nhân tử vong"
+  ],
+  "notes": "From the full file. From 2007 only codes 1, 2, 10 appear."
+ },
+ {
+  "name": "male",
+  "label": "Male",
+  "description": "1 if gender is 1 (male), else 0.",
+  "unit": "0 or 1",
+  "dtype": "int",
+  "role": "derived",
+  "aliases": [
+   "sex",
+   "gender",
+   "men",
+   "nam",
+   "giới tính"
+  ],
+  "notes": "Allowed feature and KM group."
+ },
+ {
+  "name": "event_allcause",
+  "label": "All-cause death",
+  "description": "Any death observed by the end of follow-up, month 240 in NHANES III.",
+  "unit": "0 or 1",
+  "dtype": "int",
+  "role": "derived",
+  "aliases": [
+   "death",
+   "mortality",
+   "tử vong",
+   "tử vong mọi nguyên nhân"
+  ],
+  "notes": "Primary outcome."
+ },
+ {
+  "name": "event_bioage",
+  "label": "BioAge status outcome",
+  "description": "Copy of status. Deaths from other causes are censored.",
+  "unit": "0 or 1",
+  "dtype": "int",
+  "role": "derived",
+  "aliases": [
+   "status outcome"
+  ],
+  "notes": "Secondary outcome. Blocked for survey years 2007 and later. Emit COMPETING_RISKS."
+ },
+ {
+  "name": "followup_months",
+  "label": "Follow-up months",
+  "description": "time with 0 set to 0.5.",
+  "unit": "months",
+  "dtype": "float",
+  "role": "derived",
+  "aliases": [
+   "survival time"
+  ],
+  "notes": "Time axis used by the analyses."
+ },
+ {
+  "name": "age_group",
+  "label": "Age group",
+  "description": "Age group 20 to 39, 40 to 59, 60 and over.",
+  "unit": "category",
+  "dtype": "str",
+  "role": "derived",
+  "aliases": [
+   "age group",
+   "nhóm tuổi"
+  ],
+  "notes": "KM grouping variable."
+ },
+ {
+  "name": "bmi_class",
+  "label": "BMI class",
+  "description": "BMI under 25, 25 to under 30, 30 and over.",
+  "unit": "category",
+  "dtype": "str",
+  "role": "derived",
+  "aliases": [
+   "BMI category",
+   "obesity",
+   "phân loại BMI",
+   "béo phì"
+  ],
+  "notes": "KM grouping variable."
+ }
+]
